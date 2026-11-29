@@ -10,12 +10,12 @@ const W = 170, H = 72; // small panels
 // ---------- lead drawings ----------
 const artSpain = scene(400, 156, '#fbf3df',
   flagStripes(0, 0, 400, 30, ['#c60b1e', '#ffc400', '#ffc400', '#c60b1e']),
-  text(200, 50, 'SEATS WITH ~79% COUNTED · 176 FOR MAJORITY', 11, '#3b2a12', 900),
-  rect(20, 60, 135 * 1.3, 26, '#1d63b8', 3), text(20 + 135 * 0.65, 78, 'PP 135', 13, '#fff', 900),
-  rect(20 + 135 * 1.3, 60, 51 * 1.3, 26, '#5bab3c', 3), text(20 + 135 * 1.3 + 51 * 0.65, 78, 'VOX 51', 12, '#fff', 900),
-  rect(20, 92, 117 * 1.3, 26, '#d8262f', 3), text(20 + 117 * 0.65, 110, 'PSOE 117', 13, '#fff', 900),
+  text(200, 50, 'SEATS WITH ~98% COUNTED · 176 FOR MAJORITY', 11, '#3b2a12', 900),
+  rect(20, 60, 133 * 1.3, 26, '#1d63b8', 3), text(20 + 133 * 0.65, 78, 'PP 133', 13, '#fff', 900),
+  rect(20 + 133 * 1.3, 60, 52 * 1.3, 26, '#5bab3c', 3), text(20 + 133 * 1.3 + 52 * 0.65, 78, 'VOX 52', 12, '#fff', 900),
+  rect(20, 92, 115 * 1.3, 26, '#d8262f', 3), text(20 + 115 * 0.65, 110, 'PSOE 115', 13, '#fff', 900),
   path('M249 56 L249 124', 'none', '#3b2a12', 2.5), text(300, 110, 'others', 10, '#5a4630', 700),
-  rect(60, 128, 280, 22, '#3b2a12', 4), text(200, 144, 'PP + VOX ≈186 · TURNOUT ≈79%', 12, '#ffd166', 900));
+  rect(60, 128, 280, 22, '#3b2a12', 4), text(200, 144, 'PP + VOX 185 · TURNOUT ≈79%', 12, '#ffd166', 900));
 
 const tanker = (x, y, s) => ship(x, y, s, '#2f3238', '#e9e9e9');
 const artGulf = scene(300, 156, '#f1e2c4',
@@ -106,7 +106,7 @@ export const day = {
     { size: 'brief', region: 'AFRICA', place: 'ICC', at: [4.3, 52.1], text: 'HRW urges Africa to stand by the court' },
     { size: 'brief', region: 'AMERICAS', place: 'Mexico', at: [-93.2, 18.4], text: 'Pemex refining hits record 1.4m b/d' },
     { size: 'brief', region: 'AMERICAS', place: 'NFL', at: [-95.4, 29.8], text: 'Texans beat Ravens 26-23 in overtime' },
-    { size: 'brief', region: 'SPORT', place: 'Davis Cup', at: [11.3, 44.5], text: 'Alcaraz levels final v Italy 1-1' },
+    { size: 'brief', region: 'SPORT', place: 'Davis Cup', at: [11.3, 44.5], text: 'Italy beat Spain 2-1: 4th title in a row' },
     { size: 'brief', region: 'SPORT', place: 'EPL', at: [-3, 53.4], text: 'Everton 1-1 Liverpool; Hull win 3-2 at Palace' },
     { size: 'brief', region: 'SPORT', place: 'Cricket', at: [172.6, -43.5], text: 'NZ lead India by 243 after day 3' },
     { size: 'brief', region: 'SPORT', place: 'Serie A', at: [13.2, 46.1], text: 'Udinese 1-0 Fiorentina' },
