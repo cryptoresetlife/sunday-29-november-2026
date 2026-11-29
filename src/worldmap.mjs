@@ -18,7 +18,11 @@ export function worldMap(points, w = 220, h = 104) {
   const px = (lon) => (((lon + 180) / 360) * w).toFixed(1);
   const py = (lat) => (((82 - lat) / 138) * h).toFixed(1);
   const land = LAND.map((p) => `<polygon points="${p.map(([lo, la]) => px(lo) + ',' + py(la)).join(' ')}" fill="#2c3d63"/>`).join('');
-  const dots = points.map(([lon, lat, c]) =>
-    `<circle cx="${px(lon)}" cy="${py(lat)}" r="4" fill="${c}" stroke="#ffffff" stroke-width="1.2"/>`).join('');
+  // Unnumbered dots first (briefs), numbered pins on top so card numbers stay readable.
+  const sorted = [...points].sort((a, b) => (a[3] ? 1 : 0) - (b[3] ? 1 : 0));
+  const dots = sorted.map(([lon, lat, c, label]) => label
+    ? `<circle cx="${px(lon)}" cy="${py(lat)}" r="6.2" fill="${c}" stroke="#ffffff" stroke-width="1.2"/>` +
+      `<text x="${px(lon)}" y="${(+py(lat) + 2.9).toFixed(1)}" font-family="Segoe UI,Arial" font-size="8" font-weight="800" fill="#fff" text-anchor="middle">${label}</text>`
+    : `<circle cx="${px(lon)}" cy="${py(lat)}" r="2.6" fill="${c}" stroke="#ffffff" stroke-width="0.8"/>`).join('');
   return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">${land}${dots}</svg>`;
 }
