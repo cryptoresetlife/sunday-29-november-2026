@@ -10,10 +10,12 @@ const W = 170, H = 72; // small panels
 // ---------- lead drawings ----------
 const artSpain = scene(400, 156, '#fbf3df',
   flagStripes(0, 0, 400, 30, ['#c60b1e', '#ffc400', '#ffc400', '#c60b1e']),
-  ballot(80, 132, 2.1),
-  text(270, 74, '45.7%', 40, '#a10f1f', 900), text(270, 94, 'TURNOUT BY 2 PM', 13, '#3b2a12', 900),
-  text(270, 112, 'a record (40.5% in 2023)', 11.5, '#5a4630', 700),
-  rect(176, 124, 188, 22, '#3b2a12', 4), text(270, 140, 'POLLS: PP AHEAD, VOX THIRD', 11, '#ffd166', 900));
+  text(200, 50, 'SEATS WITH ~79% COUNTED · 176 FOR MAJORITY', 11, '#3b2a12', 900),
+  rect(20, 60, 135 * 1.3, 26, '#1d63b8', 3), text(20 + 135 * 0.65, 78, 'PP 135', 13, '#fff', 900),
+  rect(20 + 135 * 1.3, 60, 51 * 1.3, 26, '#5bab3c', 3), text(20 + 135 * 1.3 + 51 * 0.65, 78, 'VOX 51', 12, '#fff', 900),
+  rect(20, 92, 117 * 1.3, 26, '#d8262f', 3), text(20 + 117 * 0.65, 110, 'PSOE 117', 13, '#fff', 900),
+  path('M249 56 L249 124', 'none', '#3b2a12', 2.5), text(300, 110, 'others', 10, '#5a4630', 700),
+  rect(60, 128, 280, 22, '#3b2a12', 4), text(200, 144, 'PP + VOX ≈186 · TURNOUT ≈79%', 12, '#ffd166', 900));
 
 const tanker = (x, y, s) => ship(x, y, s, '#2f3238', '#e9e9e9');
 const artGulf = scene(300, 156, '#f1e2c4',
@@ -45,7 +47,9 @@ const artHormuz = scene(W, H, '#f3e2c0', sea(44, W, H), ship(60, 46, 0.8), flame
   ship(130, 54, 0.6), flame(136, 46, 0.6), text(140, 22, 'IRAN SAYS', 9.5, '#5a3a10', 900));
 const artSwiss = scene(W, H, '#fdeeee', rect(14, 12, 48, 48, '#d52b1e', 4), rect(33, 20, 10, 32, '#fff'), rect(22, 31, 32, 10, '#fff'),
   text(118, 30, '54.3% YES', 15, '#1e6b3a', 900), rect(76, 40, 84, 10, '#e2b0b0', 3), rect(76, 40, 46, 10, '#1e6b3a', 3), text(118, 64, 'arms exports', 10, '#333', 700));
-const artVictoria = scene(W, H, '#dff0ea', ballot(36, 62, 1), text(116, 36, '58+/88', 22, '#14427a', 900), text(116, 54, 'Coalition seats', 10, '#14427a', 800));
+const artF1 = scene(W, H, '#eceff3', rect(-60, 50, 300, 22, '#4a4f57'), path('M-60 61 L240 61', 'none', '#fff', 1.5),
+  poly('20,48 40,38 92,38 104,46 112,46 112,52 20,52', '#00a19c'), circle(36, 52, 7, '#111'), circle(98, 52, 7, '#111'), rect(52, 32, 12, 8, '#222', 2),
+  text(140, 22, 'ANTONELLI', 10, '#0b5f5c', 900), text(140, 38, 'wins Qatar', 9.5, '#222', 700));
 const artRial = scene(W, H, '#e7efe2', rect(14, 14, 142, 44, '#7fa66b', 4), rect(20, 20, 130, 32, '#a9c99a', 3), circle(46, 36, 11, '#7fa66b'),
   text(108, 42, '3,000,000', 15, '#22421a', 900), text(85, 68, 'rials per US dollar', 9, '#22421a', 700));
 const artBangla = scene(W, H, '#efe6dc', crowd(12, 66, 7, 14, 0.85, ['#2c3e50', '#1e7b4a', '#7b241c']), flame(132, 60, 1.2), smoke(132, 30, 0.6), text(140, 16, '2 killed', 10, '#8b1e1e', 900));
@@ -59,18 +63,18 @@ const artCygnus = scene(W, H, '#0f1a33', ...Array.from({ length: 14 }, (_, i) =>
   flame(84, 70, 0.7), text(136, 34, 'NG-25', 13, '#ffd166', 900), text(136, 50, 'to the ISS', 9.5, '#fff', 700));
 const artMoto = scene(W, H, '#e9e9ee', rect(-60, 56, 300, 16, '#555a60'), circle(50, 52, 11, '#222'), circle(100, 52, 11, '#222'),
   poly('46,46 70,30 96,34 104,48 60,50', '#d12e2e'), circle(76, 26, 7, '#ffd166'), text(140, 24, 'MÁRQUEZ', 10, '#222', 900), text(140, 40, '2nd · retires', 9.5, '#222', 700));
-const artMerseyside = scene(W, H, '#2a6f3a', text(44, 28, 'EVERTON', 11, '#fff', 900), text(44, 56, '1', 24, '#fff', 900),
-  text(126, 28, 'LIVERPOOL', 11, '#fff', 900), text(126, 56, '1', 24, '#fff', 900), ball(85, 44, 7));
+const artMerseyside = scene(W, H, '#2a6f3a', text(44, 28, 'ARSENAL', 11, '#fff', 900), text(44, 56, '2', 24, '#fff', 900),
+  text(126, 28, 'MAN CITY', 11, '#fff', 900), text(126, 56, '2', 24, '#fff', 900), ball(85, 44, 7));
 
 export const day = {
   dow: 'Sunday', dayNum: 29, monthYear: 'Nov 2026', dayOfYear: 333,
   title: 'Sunday 29 November 2026', short: '29 Nov 2026',
-  deck: 'Spain votes · Saudis hit Yemen port as Pakistan sends troops · Ebola deaths pass 6,000',
-  timeline: [['08:00', 'Spain polls open'], ['13:00', 'Spain turnout 45.7%'], ['≈15:00', 'Swiss results'], ['15:47', 'Cygnus launch'], ['', 'times approximate']],
+  deck: 'Spain swings right · Saudis hit Yemen port as Pakistan sends troops · Zelensky offers ceasefire line',
+  timeline: [['08:00', 'Spain polls open'], ['≈14:30', 'Antonelli wins'], ['≈15:00', 'Swiss results'], ['15:47', 'Cygnus launch'], ['19:00', 'Spain polls close'], ['≈21:00', 'PP+Vox past 176']],
   check: 'Every story here happened or was first reported on **Sunday 29 November 2026** (any time zone). Left out as other days’ news: Afghan school blast, LA quake, Taiwan and Victoria polling (all Sat 28; only Sunday counts and reactions shown) · Black Friday (Fri 27). No markets open on a Sunday.',
   stories: [
-    { size: 'lead', region: 'EUROPE', place: 'Spain', sure: 'CONFIRMED', src: 'Euronews', at: [-3.7, 40.4], art: artSpain, head: 'Spain votes in snap election with record turnout',
-      text: '45.7% had voted by 2 pm, the highest on record at that hour. Polls put the PP ahead with the far-right Vox as possible kingmaker.' },
+    { size: 'lead', region: 'EUROPE', place: 'Spain', sure: 'PROJECTED', src: 'Interior Ministry via RTVE', at: [-3.7, 40.4], art: artSpain, head: 'Spain swings right: PP and Vox top 176',
+      text: 'Feijóo’s PP wins the snap election; with Vox, set for a majority. Sánchez’s PSOE 2nd; turnout near record.' },
     { size: 'lead', region: 'MIDDLE EAST', place: 'Yemen · Saudi Arabia', sure: 'CONFIRMED', src: 'France 24, Al Jazeera, Euronews', at: [42.6, 15.3], art: artGulf, head: 'Saudis hit Yemen port; Pakistan sends troops',
       text: 'Coalition hits Ras Isa; Houthis threaten Jeddah and Saudi Red Sea ports.' },
     { size: 'lead', region: 'EUROPE', place: 'Kyiv · Ukraine', sure: 'CONFIRMED', src: 'Kyiv Independent, Al Jazeera', at: [30.5, 50.4], art: artUkraine, head: 'Zelensky ready for ceasefire on current front',
@@ -80,14 +84,14 @@ export const day = {
     { size: 'mid', region: 'MIDDLE EAST', place: 'Tel Aviv · Israel', sure: 'CONFIRMED', src: 'France 24', at: [34.8, 32.1], art: artIsrael, head: 'Netanyahu–Eisenkot talks: no deal', text: 'Two-hour unity meeting fails; deadline 6 Dec.' },
     { size: 'mid', region: 'MIDDLE EAST', place: 'Strait of Hormuz', sure: 'CLAIM', src: 'IRGC via Al Jazeera', at: [56.3, 26.6], art: artHormuz, head: 'Iran: two tankers hit mines', text: 'One a supertanker on fire off Khasab; unconfirmed.' },
     { size: 'mid', region: 'EUROPE', place: 'Switzerland', sure: 'OFFICIAL', src: 'swissinfo', at: [7.4, 46.9], art: artSwiss, head: 'Swiss loosen arms-export rules', text: 'Fireworks ban passes; pension VAT rise fails.' },
-    { size: 'mid', region: 'OCEANIA', place: 'Victoria · Australia', sure: 'CONFIRMED', src: 'ABC', at: [145, -37.8], art: artVictoria, head: 'Victoria count: Labor a rump', text: 'Sunday count: Coalition likely 58+ seats.' },
+    { size: 'mid', region: 'SPORT', place: 'Lusail · F1', sure: 'RESULT', src: 'Motorsport Week', at: [51.45, 25.5], art: artF1, head: 'Antonelli wins Qatar GP', text: 'Debris costs pole-sitter Russell; Piastri 3rd.' },
     { size: 'mid', region: 'MIDDLE EAST', place: 'Tehran · Iran', sure: 'CONFIRMED', src: 'Al Jazeera', at: [51.4, 35.7], art: artRial, head: 'Rial crashes past 3 million', text: 'Was 1.15m a year ago; inflation 88.7%.' },
     { size: 'mid', region: 'ASIA', place: 'Bangladesh', sure: 'CONFIRMED', src: 'Al Jazeera, Dawn', at: [90.4, 23.7], art: artBangla, head: 'Deadly clashes over Hasina return', text: 'Awami League calls 2-day lockdown.' },
     { size: 'mid', region: 'ASIA', place: 'Pakistan', sure: 'REPORTED', src: 'Dawn', at: [69.3, 29.9], art: artKohlu, head: 'Gunmen kill 11 coal miners', text: 'Workers seized on the road in Kohlu.' },
     { size: 'mid', region: 'ASIA', place: 'Beijing · Taiwan', sure: 'OFFICIAL', src: 'Al Jazeera', at: [116.4, 39.9], art: artTaiwan, head: 'China insists on “reunification”', text: 'After DPP doubles its local wins to 10 of 22.' },
     { size: 'mid', region: 'SCIENCE', place: 'Florida · Space', sure: 'CONFIRMED', src: 'Space.com', at: [-80.6, 28.5], art: artCygnus, head: 'Cygnus cargo ship launches', text: 'Falcon 9 sends 11,000 lb to the ISS.' },
     { size: 'mid', region: 'SPORT', place: 'Valencia · MotoGP', sure: 'RESULT', src: 'Al Jazeera', at: [-0.6, 39.5], art: artMoto, head: 'Márquez bows out in 2nd', text: 'Raúl Fernández wins; Aprilia take title.' },
-    { size: 'mid', region: 'SPORT', place: 'Liverpool · EPL', sure: 'RESULT', src: 'ESPN', at: [-3, 53.4], art: artMerseyside, head: 'Everton hold Liverpool 1-1', text: 'Szoboszlai scores; Frimpong own goal.' },
+    { size: 'mid', region: 'SPORT', place: 'London · EPL', sure: 'RESULT', src: 'Yahoo Sports', at: [-0.1, 51.55], art: artMerseyside, head: 'Arsenal and City draw 2-2', text: 'Timber’s 83rd-minute goal keeps Arsenal top.' },
 
     { size: 'brief', region: 'EUROPE', place: 'Crete', at: [25.1, 35.3], text: '2,500 migrants on island after 1,700 arrive' },
     { size: 'brief', region: 'EUROPE', place: 'Russia', at: [37.6, 55.7], text: 'Claims 1,017 drones downed, 2nd night over 1,000' },
@@ -100,13 +104,10 @@ export const day = {
     { size: 'brief', region: 'AFRICA', place: 'Nigeria', at: [6.5, 9.6], text: 'Bandits kill 14 in Niger State village' },
     { size: 'brief', region: 'AFRICA', place: 'South Sudan', at: [31.6, 4.9], text: 'Kiir lifts state of emergency before vote' },
     { size: 'brief', region: 'AFRICA', place: 'ICC', at: [4.3, 52.1], text: 'HRW urges Africa to stand by the court' },
-    { size: 'brief', region: 'AFRICA', place: 'WHO', at: [6.1, 46.2], text: 'Measles deaths at record low in 2025' },
-    { size: 'brief', region: 'AMERICAS', place: 'Ecuador', at: [-78.5, -0.2], text: 'Local elections test Noboa’s party' },
     { size: 'brief', region: 'AMERICAS', place: 'Mexico', at: [-93.2, 18.4], text: 'Pemex refining hits record 1.4m b/d' },
-    { size: 'brief', region: 'AMERICAS', place: 'US', at: [-77, 38.9], text: 'Khanna to grill Nvidia’s Huang on China chips' },
-    { size: 'brief', region: 'AMERICAS', place: 'Canada', at: [-79.4, 43.7], text: 'Report: up to 82% of nicotine pouches illegal' },
-    { size: 'brief', region: 'SPORT', place: 'EPL', at: [-0.1, 51.4], text: 'Hull win 3-2 at Palace; Spurs 2-0 Sunderland' },
-    { size: 'brief', region: 'SPORT', place: 'EPL', at: [-0.2, 51.5], text: 'Bournemouth, Newcastle win away' },
+    { size: 'brief', region: 'AMERICAS', place: 'NFL', at: [-95.4, 29.8], text: 'Texans beat Ravens 26-23 in overtime' },
+    { size: 'brief', region: 'SPORT', place: 'Davis Cup', at: [11.3, 44.5], text: 'Alcaraz levels final v Italy 1-1' },
+    { size: 'brief', region: 'SPORT', place: 'EPL', at: [-3, 53.4], text: 'Everton 1-1 Liverpool; Hull win 3-2 at Palace' },
     { size: 'brief', region: 'SPORT', place: 'Cricket', at: [172.6, -43.5], text: 'NZ lead India by 243 after day 3' },
     { size: 'brief', region: 'SPORT', place: 'Serie A', at: [13.2, 46.1], text: 'Udinese 1-0 Fiorentina' },
   ],

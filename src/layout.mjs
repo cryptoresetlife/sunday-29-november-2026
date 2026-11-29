@@ -66,7 +66,7 @@ export function page(day) {
   const brief = s.filter((x) => x.size === 'brief');
   const regions = [...new Set(brief.map((x) => x.region))];
   const regionCount = new Set(s.map((x) => x.region)).size;
-  const SURE = { CONFIRMED: '#1f7a46', OFFICIAL: '#1f5fa8', REPORTED: '#b7791f', CLAIM: '#b23a2e', RESULT: '#1f7a46' };
+  const SURE = { CONFIRMED: '#1f7a46', OFFICIAL: '#1f5fa8', REPORTED: '#b7791f', CLAIM: '#b23a2e', RESULT: '#1f7a46', PROJECTED: '#6b3fa0' };
   const badge = (x) => (x.sure ? `<span class="badge" style="background:${SURE[x.sure]}">${x.sure}</span>` : '');
   const src = (x) => (x.src ? ` <span class="src">${esc(x.src)}</span>` : '');
   const tag = (x) => `<div class="tag" style="color:${REGION[x.region]}"><span class="num" style="background:${REGION[x.region]}">${++n}</span>${esc(x.place)}</div>`;
